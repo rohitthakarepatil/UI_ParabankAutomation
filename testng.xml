@@ -1,0 +1,96 @@
+package com.testing.tests;
+
+import com.testing.pages.LoginPage;
+    <test name="ParaBankHappyPathTests">
+import org.testng.annotations.Test;
+
+            <class name="com.testing.tests.OpenAccountTest"/>
+            <class name="com.testing.tests.TransferFundsTest"/>
+            <class name="com.testing.tests.AccountOverviewTest"/>
+public class LoginTest extends BaseTest {
+    @Test
+    public void testValidLogin() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("john", "demo"); // Demo credentials
+        String title = driver.getTitle();
+        Assert.assertTrue(title.contains("ParaBank"), "Login failed or title mismatch");
+    }
+}
+package com.testing.tests;
+
+import com.testing.utils.WebDriverFactory;
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+
+public class BaseTest {
+    protected WebDriver driver;
+
+    @BeforeMethod
+    public void setUp() {
+        driver = WebDriverFactory.getDriver();
+        driver.get("https://parabank.parasoft.com/parabank/index.htm");
+    }
+
+    @AfterMethod
+    public void tearDown() {
+        WebDriverFactory.quitDriver();
+    }
+}
+package com.testing.pages;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class LoginPage {
+    private WebDriver driver;
+
+    @FindBy(name = "username")
+    private WebElement usernameField;
+
+    @FindBy(name = "password")
+    private WebElement passwordField;
+
+    @FindBy(css = "input[type='submit']")
+    private WebElement loginButton;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+    }
+
+    public void login(String username, String password) {
+        usernameField.clear();
+        usernameField.sendKeys(username);
+        passwordField.clear();
+        passwordField.sendKeys(password);
+        loginButton.click();
+    }
+}
+package com.testing.utils;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WebDriverFactory {
+    private static WebDriver driver;
+
+    public static WebDriver getDriver() {
+        if (driver == null) {
+            System.setProperty("webdriver.chrome.driver", "path/to/chromedriver"); // Update path
+            driver = new ChromeDriver();
+            driver.manage().window().maximize();
+        }
+        return driver;
+    }
+
+    public static void quitDriver() {
+        if (driver != null) {
+            driver.quit();
+            driver = null;
+        }
+    }
+}
+
