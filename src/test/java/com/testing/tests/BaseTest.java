@@ -1,6 +1,7 @@
 package com.testing.tests;
 
 import com.testing.utils.WebDriverFactory;
+import com.testing.utils.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -11,7 +12,7 @@ public class BaseTest {
     @BeforeMethod
     public void setUp() {
         driver = WebDriverFactory.getDriver();
-        driver.get("https://parabank.parasoft.com/parabank/index.htm");
+        driver.get(ConfigReader.get("base.url"));
     }
 
     @AfterMethod
@@ -19,4 +20,3 @@ public class BaseTest {
         WebDriverFactory.quitDriver();
     }
 }
-

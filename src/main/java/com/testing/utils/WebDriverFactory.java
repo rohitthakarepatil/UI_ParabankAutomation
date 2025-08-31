@@ -9,8 +9,13 @@ public class WebDriverFactory {
 
     public static WebDriver getDriver() {
         if (driver == null) {
-            WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver();
+            String browser = ConfigReader.get("browser");
+            if (browser == null || browser.equalsIgnoreCase("chrome")) {
+                WebDriverManager.chromedriver().setup();
+                driver = new ChromeDriver();
+            } else {
+                throw new RuntimeException("Unsupported browser: " + browser);
+            }
             driver.manage().window().maximize();
         }
         return driver;
@@ -23,4 +28,3 @@ public class WebDriverFactory {
         }
     }
 }
-
